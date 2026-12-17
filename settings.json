@@ -1,0 +1,47 @@
+{
+    // Go-специфичные настройки
+    "go.useLanguageServer": true,
+    "go.formatTool": "gofmt",
+    "go.lintTool": "golangci-lint",
+    "go.lintOnSave": "package",
+    "go.vetOnSave": "package",
+    "go.buildOnSave": "package",
+    "go.toolsManagement.autoUpdate": true,
+
+    "[go]": {
+        "editor.insertSpaces": false,
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": true
+        }
+    },
+
+    // Перевод подсказок
+    "commentTranslate.hover.enabled": true,
+    "commentTranslate.targetLanguage": "ru",
+
+    // Общие удобные настройки редактора
+    "editor.fontSize": 14,
+    "editor.tabSize": 4,
+   "editor.rulers": [80, 120],
+    "editor.minimap.enabled": false,
+    "editor.suggestSelection": "first",
+    "editor.cursorBlinking": "smooth",
+    "editor.smoothScrolling": true,
+    "editor.bracketPairColorization.enabled": true,
+
+    // Файлы
+    "files.autoSave": "onFocusChange",
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+
+    // Терминал
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+
+    // ОТКЛЮЧЕНИЕ ЖЕЛТОЙ ПОДСВЕТКИ КИРИЛЛИЦЫ
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.allowedLocales": {
+        "ru": true
+    }
+}
