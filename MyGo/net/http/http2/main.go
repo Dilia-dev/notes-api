@@ -5,11 +5,24 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+	"sync"
+)
+
+var (
+	nextID int
+	mu     sync.Mutex
 )
 
 type User struct {
 	ID   int    `json:"id"`
 	Name string `json:"name"`
+}
+
+func newID() int {
+	mu.Lock()
+	defer mu.Unlock()
+	nextID++
+	return nextID
 }
 
 func postUserHandle(w http.ResponseWriter, r *http.Request) {
@@ -19,12 +32,14 @@ func postUserHandle(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid json", http.StatusBadRequest)
 		return
 	}
+	user.ID = newID()
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
-	user.ID = 1
+
 	if err := json.NewEncoder(w).Encode(user); err != nil {
 		log.Printf("encoding err %v", err)
 	}
+
 }
 
 func userHandler(w http.ResponseWriter, r *http.Request) {
